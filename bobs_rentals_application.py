@@ -3,13 +3,15 @@
 # Name:             William Schoenling
 # -----------------------------------------------------------------
 
+from customer import Customer
+from rental import Rental
 from rental_shop import RentalShop
 
 
 # -----------------------------------------------------------------
 # Get a whole number that is zero or greater
 # -----------------------------------------------------------------
-def get_nonnegative_integer(prompt):
+def get_positive_integer(prompt):
     while True:
         try:
             value = int(input(prompt))
@@ -35,6 +37,29 @@ def show_inventory(rental_shop):
     print("Snowboards Available:", rental_shop.available_snowboard_inventory)
     print("---------------------------------")
     print()
+
+
+# -----------------------------------------------------------------
+# Get rental period
+# -----------------------------------------------------------------
+def get_rental_period():
+    while True:
+        print()
+        print("Rental Period")
+        print("1. Hourly")
+        print("2. Daily")
+        print("3. Weekly")
+
+        choice = input("Enter your selection: ").strip()
+
+        if choice == "1":
+            return "Hourly"
+        elif choice == "2":
+            return "Daily"
+        elif choice == "3":
+            return "Weekly"
+        else:
+            print("Please enter a number from 1 through 3.")
 
 
 # -----------------------------------------------------------------
