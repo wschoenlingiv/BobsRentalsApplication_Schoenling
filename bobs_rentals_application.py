@@ -50,3 +50,64 @@ def show_end_of_day(rental_shop):
     print("Total Daily Revenue: ${:.2f}".format(rental_shop.daily_revenue))
     print("---------------------------------")
     print()
+
+
+# -----------------------------------------------------------------
+# Main Program
+# -----------------------------------------------------------------
+def main():
+    print("---------------------------------")
+    print("Bob's Ski & Snowboard Rentals")
+    print("---------------------------------")
+    print()
+
+    ski_inventory = get_nonnegative_integer(
+        "Enter the starting number of skis: "
+    )
+
+    snowboard_inventory = get_nonnegative_integer(
+        "Enter the starting number of snowboards: "
+    )
+
+    rental_shop = RentalShop(
+        ski_inventory,
+        snowboard_inventory
+    )
+
+    active_rentals = []
+
+    while True:
+        print()
+        print("---------------------------------")
+        print("Main Menu")
+        print("---------------------------------")
+        print("1. New Customer Rental")
+        print("2. Rental Return")
+        print("3. Show Inventory")
+        print("4. End of Day")
+        print("---------------------------------")
+
+        choice = input("Enter your selection: ").strip()
+
+        if choice == "1":
+            print()
+            print("New Customer Rental is not implemented yet.")
+
+        elif choice == "2":
+            print()
+            print("Rental Return is not implemented yet.")
+
+        elif choice == "3":
+            show_inventory(rental_shop)
+
+        elif choice == "4":
+            show_end_of_day(rental_shop)
+            print("Bob's Ski & Snowboard Rentals is now closed.")
+            break
+
+        else:
+            print("Please enter a number from 1 through 4.")
+
+
+if __name__ == "__main__":
+    main()
