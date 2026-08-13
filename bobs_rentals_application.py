@@ -62,6 +62,22 @@ def get_rental_period():
             print("Please enter a number from 1 through 3.")
 
 
+
+# -----------------------------------------------------------------
+# Get a yes or no response
+# -----------------------------------------------------------------
+def get_yes_no(prompt):
+    while True:
+        response = input(prompt).strip().upper()
+
+        if response == "Y":
+            return True
+        elif response == "N":
+            return False
+        else:
+            print("Please enter Y or N.")
+
+
 # -----------------------------------------------------------------
 # Display end-of-day totals
 # -----------------------------------------------------------------
