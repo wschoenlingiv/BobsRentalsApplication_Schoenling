@@ -93,6 +93,62 @@ def show_end_of_day(rental_shop):
     print()
 
 
+
+# -----------------------------------------------------------------
+# Display rental estimate
+# -----------------------------------------------------------------
+def show_rental_estimate(rental, estimated_length):
+    subtotal = rental.calculate_subtotal(estimated_length)
+
+    after_family_discount = rental.apply_family_discount(subtotal)
+    family_discount = subtotal - after_family_discount
+
+    after_coupon_discount = rental.apply_coupon_discount(
+        after_family_discount
+    )
+    coupon_discount = (
+        after_family_discount - after_coupon_discount
+    )
+
+    final_price = rental.calculate_estimate(estimated_length)
+
+    print()
+    print("---------------------------------")
+    print("Rental Estimate")
+    print("---------------------------------")
+    print("Skis:", rental.ski_quantity)
+    print("Snowboards:", rental.snowboard_quantity)
+    print("Rental Period:", rental.rental_period)
+    print("Estimated Rental Length:", estimated_length)
+    print()
+    print("Price Before Discounts: ${:.2f}".format(subtotal))
+
+    if family_discount > 0:
+        print(
+            "Family Discount: -${:.2f}".format(
+                family_discount
+            )
+        )
+    else:
+        print("Family Discount: $0.00")
+
+    if coupon_discount > 0:
+        print(
+            "Coupon Discount: -${:.2f}".format(
+                coupon_discount
+            )
+        )
+    else:
+        print("Coupon Discount: $0.00")
+
+    print(
+        "Estimated Final Price: ${:.2f}".format(
+            final_price
+        )
+    )
+    print("---------------------------------")
+
+
 # -----------------------------------------------------------------
 # Main Program
 # -----------------------------------------------------------------
