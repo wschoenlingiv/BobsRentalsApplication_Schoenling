@@ -149,6 +149,147 @@ def show_rental_estimate(rental, estimated_length):
     print("---------------------------------")
 
 
+
+# -----------------------------------------------------------------
+# Create a new customer rental
+# -----------------------------------------------------------------
+def new_customer_rental(rental_shop, active_rentals):
+    print()
+    print("---------------------------------")
+    print("New Customer Rental")
+    print("---------------------------------")
+
+    ski_quantity = get_nonnegative_integer(
+        "Enter the number of skis requested: "
+    )
+
+    snowboard_quantity = get_nonnegative_integer(
+        "Enter the number of snowboards requested: "
+    )
+
+    # A rental must include at least one item
+    if ski_quantity == 0 and snowboard_quantity == 0:
+        print("A rental must include at least one item.")
+        return
+
+    # Check available inventory
+    if not rental_shop.check_availability(
+        ski_quantity,
+        snowboard_quantity
+    ):
+        print()
+        print("The requested equipment is not available.")
+        print(
+            "Skis available:",
+            rental_shop.available_ski_inventory
+        )
+        print(
+            "Snowboards available:",
+            rental_shop.available_snowboard_inventory
+        )
+        return
+
+    rental_period = get_rental_period()
+
+    estimated_length = get_positive_integer(
+        "Enter the estimated rental length: "
+    )
+
+    coupon_code = input(
+        "Enter coupon code or press Enter for none: "
+    ).strip().upper()
+
+    # Temporary customer is needed because Mila's Rental
+    # requires a customer before an estimate can be calculated.
+    temporary_customer = Customer(
+        1,
+        "Estimate Customer"
+    )
+
+    estimate_rental = Rental(
+        temporary_customer,
+        ski_quantity,
+        snowboard_quantity,
+        rental_period,
+        coupon_code
+    )
+
+    show_rental_estimate(
+        estimate_rental,
+        estimated_length
+    )
+
+    if not get_yes_no(
+        "Would the customer like to complete the rental? (Y/N): "
+    ):
+        print("Rental canceled.")
+        return
+
+    print()
+    print("---------------------------------")
+    print("Customer Information")
+    print("---------------------------------")
+
+    customer_id = get_positive_integer(
+        "Enter customer ID: "
+    )
+
+    # Prevent duplicate active customer IDs
+    for rental_record in active_rentals:
+        if (
+            rental_record["rental"].customer.customer_id
+            == customer_id
+        ):
+            print(
+                "That customer ID already has an active rental."
+            )
+            return
+
+    while True:
+        customer_name = input(
+            "Enter customer name: "
+        ).strip()
+
+        if customer_name == "":
+            print("Customer name cannot be blank.")
+        else:
+            break
+
+    customer = Customer(
+        customer_id,
+        customer_name
+    )
+
+    rental = Rental(
+        customer,
+        ski_quantity,
+        snowboard_quantity,
+        rental_period,
+        coupon_code
+    )
+
+    rental_shop.rent_equipment(
+        ski_quantity,
+        snowboard_quantity
+    )
+
+    active_rentals.append({
+        "rental": rental,
+        "estimated_length": estimated_length
+    })
+
+    print()
+    print("---------------------------------")
+    print("Rental Completed")
+    print("---------------------------------")
+    print("Customer:", customer.customer_name)
+    print("Customer ID:", customer.customer_id)
+    print("Skis Rented:", ski_quantity)
+    print("Snowboards Rented:", snowboard_quantity)
+    print("Rental Period:", rental_period)
+    print("---------------------------------")
+
+
 # -----------------------------------------------------------------
 # Main Program
 # -----------------------------------------------------------------
